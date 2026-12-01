@@ -1,0 +1,53 @@
+You are given the root of a binary tree.
+
+Your task is to check whether the tree is symmetric, meaning whether its left and right sides look exactly like mirror images of each other.
+- Root node = 1
+- Left child = 2
+- Right child = 2
+- The left subtree has children 3 and 4.
+- The right subtree has children 4 and 3.
+Notice something?
+
+The left side has 3, 4, while the right side has 4, 3.
+They are reversed, just like a mirror!
+
+There are two important things:
+1. Node values must match: Corresponding nodes on opposite sides must have equal values.
+2. Node positions must mirror: If a node exists on the left side, its corresponding node must exist at the mirrored position on the right.
+For example:
+- Left child's left node ↔ Right child's right node.
+- Left child's right node ↔ Right child's left node.
+
+Once we move down one level, we continue comparing the corresponding children of those two nodes.
+We don't need to write increasingly longer expressions like root.left.left.left....
+That's where recursion or iteration becomes useful.
+
+For two nodes A and B, you need to compare:
+isMirror(A.left, B.right)
+isMirror(A.right, B.left)
+**********************************************************
+class Solution {
+    public boolean isSymmetric(TreeNode root) {
+        if (root == null) return true;
+
+        return isMirror(root.left, root.right);
+    }
+
+    boolean isMirror(TreeNode x, TreeNode y) {
+
+        if (x == null && y == null) {
+            return true;
+        }
+
+        else if (x == null || y == null) {
+            return false;
+        }
+
+        if (x.val != y.val) {
+            return false;
+        }
+
+        return isMirror(x.left, y.right) &&
+               isMirror(x.right, y.left);
+    }
+}
