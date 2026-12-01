@@ -1,0 +1,61 @@
+YES BRO! That's exactly the right way to visualize this problem. You're thinking in terms of DFS (Depth-First Search) + Backtracking.
+
+Let's clarify your understanding.
+How traversal works
+1. Start from the root.
+2. Move down one branch, adding each node's value to the sum.
+3. Continue until you reach a leaf.
+4. At the leaf, check whether the sum equals targetSum.
+5. If it doesn't match, go back (backtrack) and explore another branch.
+
+This is how DFS recursion works:
+- Go as deep as possible.
+- When a path ends, return to the previous node.
+- If another child exists, explore it.
+- If no children remain unexplored, keep returning upwards.
+
+       5
+      / \
+     4   8
+ hasPathSum(node.left, 5);
+
+
+Inside this call:
+
+sum = 5 + 4 = 9
+
+Right recursive call
+Its own sum variable
+hasPathSum(node.right, 5);
+
+Inside this call:
+
+sum = 5 + 8 = 13
+
+Notice something important:
+
+When the left call changes its sum from 5 to 9, it does NOT change the parent's sum, which is still 5.
+*************************************************************************************
+class Solution {
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+        return check(root, 0, targetSum);
+    }
+
+    public boolean check(TreeNode root, int sum, int targetSum) {
+
+        if (root == null) {
+            return false;
+        }
+
+        sum = sum + root.val;
+
+        // Check leaf
+        if (root.left == null && root.right == null) {
+            return sum == targetSum;
+        }
+
+        // Explore both paths
+        return check(root.left, sum, targetSum) ||
+               check(root.right, sum, targetSum);
+    }
+}
