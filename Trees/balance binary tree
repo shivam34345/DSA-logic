@@ -1,0 +1,42 @@
+A binary tree is called height-balanced if, for every node in the tree, the difference between the heights of its left and right subtrees is at most 1.
+In simple words:
+- The left subtree and right subtree should have almost equal heights.
+- Their height difference can be 0 or 1.
+- If the difference is 2 or more, the tree is NOT height-balanced.
+
+Start from the root node.
+Recursively move through the tree until you reach the leaf nodes.
+At each node, calculate the height of its left and right subtrees.
+Subtract the heights and take the absolute difference.
+If the difference is greater than 1, the tree is not balanced, so return false.
+If every node satisfies the condition, return true.
+********************************************************************************
+class Solution {
+    public boolean isBalanced(TreeNode root) {
+        return height(root) != -1;
+    }
+
+    public int height(TreeNode root) {
+
+        if (root == null) {
+            return 0;
+        }
+
+        int left = height(root.left);
+        if (left == -1) return -1;
+
+        int right = height(root.right);
+        if (right == -1) return -1;
+
+        if (Math.abs(left - right) > 1) {
+            return -1;
+        }
+
+        return 1 + Math.max(left, right);
+    }
+}
+for height calc : we first reach till the end of right or left ,and when we hit the null , we start adding the height from down 1+max(0,0)=1
+then 1+max (1,1)=2 ,,, so height is calc ulta from drown and if left-right >1 , we return -1 and this -1 is returned to main fnction,
+return height(root) != -1;
+It simply asks:
+"Is the value returned by height(root) NOT equal to -1?",, if not equal then true and tree is balanced
