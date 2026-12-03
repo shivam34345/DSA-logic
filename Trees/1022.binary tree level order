@@ -1,0 +1,84 @@
+using BFS print all nodes level by level
+        1
+       / \
+      2   3
+     /     \
+    4       5
+The expected output is:
+[[1], [2, 3], [4, 5]]
+Notice:
+- First, process level 0: 1
+- Then process level 1: 2, 3
+- Then process level 2: 4, 5
+We don't simply print a node whenever we find its left or right child.
+
+Here's something to think about:
+When we process node 1, we discover nodes 2 and 3.
+How can we temporarily keep both nodes somewhere so that we process them together before moving to nodes 4 and 5?
+
+Imagine we move from node 1 to node 2.
+Now we're processing node 2, and we need to visit node 3 afterward.
+How will we remember that node 3 is still waiting to be processed?
+If we only keep moving through root.left and root.right, we can easily lose track of previously discovered nodes.
+(That's why we use a Queue.)
+/////////////////////////////////////////
+and as we are at root node we note its size using queue.size and print it,pop it from the queue, 
+and then add its left and right ,, then on the next call their size will be store in size and the for loop will run on the queue till that size ,
+hence making separate sizes list
+
+Inner for loop
+for (int i = 0; i < size; i++)
+
+This processes exactly those size nodesrunning through the queue.
+
+For every node:
+1. Remove it from the queue.
+2. Add its value to the current level list.
+3. Add its left child to the queue if it exists.
+4. Add its right child to the queue if it exists.
+4. Store the completed level
+result.add(level);
+
+Once the inner loop finishes, we've completed one entire level.
+****************************************************
+
+class Solution {
+    public List<List<Integer>> levelOrder(TreeNode root) {
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        if (root == null) {
+            return result;
+        }
+
+        Queue<TreeNode> queue = new LinkedList<>();
+
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+
+            int size = queue.size();
+
+            List<Integer> level = new ArrayList<>();
+
+            for (int i = 0; i < size; i++) {
+
+                TreeNode current = queue.poll();
+
+                level.add(current.val);
+
+                if (current.left != null) {
+                    queue.add(current.left);
+                }
+
+                if (current.right != null) {
+                    queue.add(current.right);
+                }
+            }
+
+            result.add(level);
+        }
+
+        return result;
+    }
+}
