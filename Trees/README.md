@@ -19,3 +19,6 @@ yeah exactly for this backtrack are we gonna use stack or we have the parent vau
 Great question! You're now getting into how recursion actually works internally. 🔥
 Yes, a stack is used behind the scenes! It's called the Call Stack.
 You don't need to create a stack manually. Java manages it for you whenever you use recursion.
+
+Don't use recursion in the normal BFS problems where we need to finish every level first then we go deeper , bcz recusrion goes depper in every node ideally for DFS
+so here we use QUEUE!
