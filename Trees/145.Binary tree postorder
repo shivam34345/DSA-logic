@@ -1,0 +1,68 @@
+postorder -left , right, root;
+
+ok thats my question , we are returning back to node 2 , 
+does the call stack keep a note of previous node and after returning back to 2 how we verify both left and right subtee are completed by lookig at something?
+
+       1
+      / \
+     2   3
+    / \
+   4   5
+   Now node 4 finishes, and its function call is removed from the call stack.
+3. Here's the interesting part!
+Call stack after node 4 finishes
+
+TOP OF STACK
+postorder(2)
+Resumes here
+It was waiting for its left recursive call to finish. Now it continues to the next statement.
+
+postorder(1)
+Waiting for node 2's entire subtree
+
+BOTTOM OF STACK
+
+Now, this is the key:
+
+When node 4 finishes, Java doesn't randomly restart node 2.
+
+It remembers that node 2 was executing this line:
+postorder(root.left, result);
+
+So Java resumes execution at the next statement:
+postorder(root.right, result);
+
+That takes us to node 5.
+4. What happens after node 5 finishes?
+Exactly the same thing!
+
+Node 5 completes and returns to node 2.
+
+Java remembers that node 2 was waiting for its right recursive call.
+
+Now it resumes at:
+result.add(root.val);
+***************************************************
+class Solution {
+    public List<Integer> postorderTraversal(TreeNode root) {
+
+        List<Integer> result = new ArrayList<>();
+
+        postorder(root, result);
+
+        return result;
+    }
+
+    public void postorder(TreeNode root, List<Integer> result) {
+
+        if (root == null) {
+            return;
+        }
+
+        postorder(root.left, result);
+
+        postorder(root.right, result);
+
+        result.add(root.val);
+    }
+}
