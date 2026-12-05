@@ -1,0 +1,30 @@
+We actually DON'T need to add anything to a result list in this problem.
+Why?
+
+Because LeetCode asks us to return the inverted tree's root, not an array or list of node values.
+
+Think about the execution:
+1. Check if root == null. If yes, return null.
+2. Swap root.left and root.right.
+3. Recursively perform the same operation on the left child.
+4. Recursively perform the same operation on the right child.
+5. Return the original root.
+
+Bcz root is same even after swaping so we return the Og root;
+*******************************************************
+
+class Solution {
+    public TreeNode invertTree(TreeNode root) {
+        if (root==null){
+            return null;
+        }
+       TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+        invertTree(root.left);
+        invertTree(root.right);
+        
+        return root;
+
+    }
+}
