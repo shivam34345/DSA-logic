@@ -1,3 +1,7 @@
+Recursive DFS → Implicit call stack.
+Iterative DFS → Explicit stack.
+BFS → Queue.
+
 TreeNode is a separate class (custom data type) used to represent a node in a binary tree.
 
 We don't use int because we need to store more than just the node's value. We also need access to its left and right children.
