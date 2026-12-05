@@ -22,3 +22,7 @@ You don't need to create a stack manually. Java manages it for you whenever you 
 
 Don't use recursion in the normal BFS problems where we need to finish every level first then we go deeper , bcz recusrion goes depper in every node ideally for DFS
 so here we use QUEUE!
+
+Recursion is not stack-free. Recursion uses the call stack behind the scenes.
+
+That's why recursive tree traversal is usually easier to implement, while iterative traversal requires you to manage the stack yourself.
