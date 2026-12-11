@@ -28,6 +28,15 @@ Think of it as the worker that actually solves the problem.
 Actually, sometimes we can!
 
 But consider what happens when we write:
+???????????????????????????????????????????????
+BRO! 😂 That's actually a very good question. This is one of the most important concepts in recursion.
+
+You're thinking that if every recursive call executes:
+int sum = 0;
+
+then won't the previous sum get reset?
+
+The answer is NO, because every recursive call has its own local variable.
 binaryTreePaths(root.left);
 binaryTreePaths(root.right);
 
