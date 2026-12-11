@@ -1,0 +1,34 @@
+(ok so just bcz we dont wanted the array list to get created again n agin we created a separate helper funtion!!)
+First, understand the two functions
+In this problem, we have:
+public List<String> binaryTreePaths(TreeNode root)
+And:
+private void dfs(TreeNode root, List<Integer> currentPath,
+                 List<String> result)
+They have two different responsibilities.
+
+Function 1: Main function (binaryTreePaths)
+
+Its responsibility is to:
+- Create the required ArrayLists.
+- Start the recursion.
+- Return the final answer.
+Think of it as the starting point.
+
+Function 2: Helper function (dfs)
+
+Its responsibility is to:
+- Traverse the tree.
+- Maintain the current path.
+- Identify leaf nodes.
+- Save completed paths.
+- Perform backtracking.
+Think of it as the worker that actually solves the problem.
+2. Why can't we do everything in the main function?
+Actually, sometimes we can!
+
+But consider what happens when we write:
+binaryTreePaths(root.left);
+binaryTreePaths(root.right);
+
+Every time we call binaryTreePaths, it creates new ArrayLists:
