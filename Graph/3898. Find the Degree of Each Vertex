@@ -1,0 +1,36 @@
+There are multiple ways to represent graphs, but two common approaches are:
+1. Adjacency Matrix
+2. Adjacency List
+Your current question uses an Adjacency Matrix.
+
+Let's understand that.
+
+An adjacency matrix is a 2D array that represents connections between vertices.
+- 1 means an edge exists.
+- 0 means no edge exists.
+/////////////////////////////////////////
+You need to:
+1. Traverse the matrix row by row.
+2. For each row, count the number of 1s.
+3. Store that count in the result array at the corresponding index.
+4. Repeat until all rows are processed.
+
+*******************************************************
+class Solution {
+    public int[] findDegrees(int[][] matrix) {
+        int[] ans = new int[matrix.length];
+        for(int i = 0; i < matrix.length; i++) {
+            int count=0;
+
+    for(int j = 0; j < matrix[i].length; j++) {
+
+        if(matrix[i][j]==1){
+           count++;
+        }
+     
+    }
+    ans[i]=count;
+}
+  return ans;
+    }
+}
